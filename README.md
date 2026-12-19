@@ -12,9 +12,9 @@
 | :---: | :---: |
 | <img src="./docs/images/preview-tree-fireworks.jpg" alt="星河圣诞树与绚丽烟花" width="420" /> | <img src="./docs/images/preview-blessing-text.jpg" alt="定制粒子文字烟花祝福" width="420" /> |
 
-| 3D 粒子照片烟花秀 | 星云散开与圆形流金照片画廊 |
+| 纯粒子烟花秀 · 星河绽放 | 星云散开 · 漫天流萤 |
 | :---: | :---: |
-| <img src="./docs/images/preview-photo-fireworks.jpg" alt="3D 粒子照片烟花秀" width="420" /> | <img src="./docs/images/preview-nebula-gallery.jpg" alt="星云散开与圆形流金照片画廊" width="420" /> |
+| <img src="./docs/images/preview-fireworks-particles.jpg" alt="纯粒子烟花秀" width="420" /> | <img src="./docs/images/preview-nebula-scatter.jpg" alt="星云散开" width="420" /> |
 
 ---
 
