@@ -1137,21 +1137,6 @@ a.tool-btn {
   color: rgba(246, 232, 218, 0.62);
 }
 
-/* 上传照片弹窗内的开源说明与版权声明：淡化低调展示，不抢视觉 */
-.photo-modal-license {
-  margin: 2px 0 0;
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 0.01em;
-  color: rgba(246, 232, 218, 0.26);
-  user-select: text;
-  word-break: break-word;
-}
-
-.photo-modal-license:hover {
-  color: rgba(246, 232, 218, 0.42);
-}
-
 /* 开场结束后的冬日祝福语浮层（打字完停留约 3 秒后淡出，点击可编辑） */
 .blessing-finale {
   position: fixed;
