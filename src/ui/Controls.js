@@ -15,13 +15,13 @@ const BLESSING_STORAGE_KEY = 'galaxy_tree_blessing';
 const DEFAULT_GREETING = 'Merry Christmas';
 
 const DEFAULT_BLESSING = {
-  to: 'TO: 亲爱的你',
+  to: 'TO: My Love',
   lines: [
-    '圣诞快乐！',
-    '但愿这个冬天，爱与好运同在，',
-    '在无法预料的未来里，',
-    '我们平安就好。',
-    '祝眉目舒展，顺问冬安。',
+    'Merry',
+    'Christmas and!',
+    'Happy Day!',
+    '愿您日日都快乐',
+    '愿此生所有爱与好运同在',
   ],
 };
 

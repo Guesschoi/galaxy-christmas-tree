@@ -3,6 +3,13 @@ import { normalizeImageFile } from './PhotoStore.js';
 
 export const MAX_SHARE_PHOTOS = 25;
 const IDENTITY_KEY = 'galaxy_tree_share_identity';
+
+/**
+ * 平台访问鉴权参数（必须原样保留在分享链接里）。
+ * WorkBuddy 应用发布等平台用 sharecode 校验访问权限，缺失会返回 403。
+ */
+const PLATFORM_AUTH_PARAMS = new Set(['sharecode', 'share_code', 'shareCode']);
+
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const key = /^[a-f0-9]{64}$/;
 const hex = (bytes) => Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -54,7 +61,13 @@ export async function requestTreeShare(input) {
 
 export function treeShareUrl(shareId, address = location.href) {
   const url = new URL(address);
-  url.search = '';
+  // 只清理业务参数，不能整体清空 query：
+  // 部分托管平台（如 WorkBuddy 应用发布）依赖 sharecode 做访问校验，
+  // 一旦丢失，对方扫码打开会得到 403「链接不完整」。
+  // 这里保留平台鉴权类参数，其余（历史遗留的业务参数）照旧清除。
+  for (const key of [...url.searchParams.keys()]) {
+    if (!PLATFORM_AUTH_PARAMS.has(key)) url.searchParams.delete(key);
+  }
   url.hash = '';
   if (shareId) url.searchParams.set('s', shareId);
   return url.href;

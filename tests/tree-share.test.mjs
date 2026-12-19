@@ -87,6 +87,27 @@ test('reads a link without touching browser credentials and keeps the GitHub Pag
   assert.deepEqual(read, complete);
 });
 
+test('keeps platform access credentials in the share link while dropping stale business params', () => {
+  const shareId = '95c39200-6ebb-4ee8-8fd1-fc323b236d3b';
+  const url = treeShareUrl(
+    shareId,
+    'https://galaxy-christmas-tree-35067.app.workbuddy.host/?sharecode=JFZ37IMWDS&old=1#photos'
+  );
+  assert.equal(
+    url,
+    'https://galaxy-christmas-tree-35067.app.workbuddy.host/?sharecode=JFZ37IMWDS&s=' + shareId
+  );
+  assert.ok(url.includes('sharecode=JFZ37IMWDS'), 'sharecode 必须保留，否则对方扫码会 403');
+  assert.ok(!url.includes('old=1'), '历史业务参数应被清理');
+  assert.ok(!url.includes('#photos'), 'hash 应被清理');
+});
+
+test('share link without platform credentials stays clean', () => {
+  const shareId = '95c39200-6ebb-4ee8-8fd1-fc323b236d3b';
+  const url = treeShareUrl(shareId, 'https://tree.guessv.com/?old=1');
+  assert.equal(url, 'https://tree.guessv.com/?s=' + shareId);
+});
+
 test('begin filters out missing storage objects from uploadedIds and keeps existing ones', async () => {
   const shareId = '95c39200-6ebb-4ee8-8fd1-fc323b236d3b';
   const browserId = '12345678-1234-4234-8234-123456789abc';
